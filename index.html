@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>테크닉나라 - 레고·카다·라스타 테크닉카 전문몰</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 상단 헤더 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" id="logoBtn">
+        <span class="logo-badge">TECHNIC</span>
+        <span class="logo-text">테크닉나라</span>
+      </a>
+
+      <!-- 검색창 -->
+      <form class="search-box" id="searchForm" role="search">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="차량명, 브랜드(부가티·벤츠·코닉세그), 제조사 검색"
+          aria-label="상품 검색"
+        />
+        <button type="submit" class="btn btn-primary">검색</button>
+      </form>
+
+      <!-- 회원 및 장바구니 메뉴 -->
+      <div class="user-actions">
+        <div id="authMenuArea" class="auth-menu-area">
+          <!-- script.js에서 로그인 상태에 따라 버튼 생성 -->
+        </div>
+        <button type="button" class="btn btn-outline cart-open-btn" id="openCartBtn">
+          장바구니 <span class="badge" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 스케일 분류 내비게이션 -->
+  <nav class="scale-nav" aria-label="스케일 분류 메뉴">
+    <div class="container nav-inner" id="categoryNav">
+      <button type="button" class="nav-btn active" data-category="ALL">전체 스케일</button>
+      <button type="button" class="nav-btn" data-category="1:8 스케일">1:8 스케일</button>
+      <button type="button" class="nav-btn" data-category="1:10 스케일">1:10 스케일</button>
+      <button type="button" class="nav-btn" data-category="1:12 스케일">1:12 스케일</button>
+      <button type="button" class="nav-btn" data-category="1:14 스케일">1:14 스케일</button>
+    </div>
+  </nav>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="container main-content">
+    <!-- 1. 6초 자동 전환 슬라이드 섹션 -->
+    <section class="hero-section" aria-label="메인 프로모션 슬라이드">
+      <div class="slider-wrapper">
+        <div class="slides" id="heroSlides">
+          <div class="slide active">
+            <img src="img/slide1.png" alt="1:8 플래그십 하이퍼카 컬렉션 배너" />
+            <div class="slide-caption">
+              <span class="slide-pill">1:8 FLAGSHIP SERIES</span>
+              <h2>압도적 디테일의 1:8 하이퍼카 컬렉션</h2>
+              <p>W16 엔진 피스톤과 다단 변속기 기어의 정교한 움직임</p>
+            </div>
+          </div>
+          <div class="slide">
+            <img src="img/slide2.png" alt="공식 라이선스 슈퍼카 브랜드 라인업 배너" />
+            <div class="slide-caption">
+              <span class="slide-pill">OFFICIAL LICENSED</span>
+              <h2>세계 명차 공식 라이선스 라인업</h2>
+              <p>부가티 · 벤츠 · 코닉세그 · 포르쉐 · 페라리 · 람보르기니</p>
+            </div>
+          </div>
+          <div class="slide">
+            <img src="img/slide3.png" alt="레고 카다 라스타 정품 테크닉 브릭 배너" />
+            <div class="slide-caption">
+              <span class="slide-pill">LEGO · CaDA · RASTAR</span>
+              <h2>정밀 기어비와 서스펜션의 정품 테크닉</h2>
+              <p>1:8 플래그십부터 입문용 1:14 스케일까지 한곳에서</p>
+            </div>
+          </div>
+          <div class="slide">
+            <img src="img/slide4.png" alt="신규 가입 3000포인트 및 등급별 최대 7퍼센트 적립 안내" />
+            <div class="slide-caption">
+              <span class="slide-pill">MEMBER BENEFIT</span>
+              <h2>가입 즉시 3,000P 지급 · 최대 7% 적립</h2>
+              <p>WELCOME(1%) · SILVER(3%) · GOLD(5%) · VIP(7%)</p>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="slide-arrow prev" id="prevSlideBtn" aria-label="이전 슬라이드">&#10094;</button>
+        <button type="button" class="slide-arrow next" id="nextSlideBtn" aria-label="다음 슬라이드">&#10095;</button>
+
+        <div class="slide-dots" id="slideDots">
+          <button type="button" class="dot active" data-index="0" aria-label="1번 슬라이드"></button>
+          <button type="button" class="dot" data-index="1" aria-label="2번 슬라이드"></button>
+          <button type="button" class="dot" data-index="2" aria-label="3번 슬라이드"></button>
+          <button type="button" class="dot" data-index="3" aria-label="4번 슬라이드"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 라이선스 브랜드 필터 섹션 -->
+    <section class="filter-section" aria-label="라이선스 브랜드 필터">
+      <div class="section-header">
+        <h2 class="section-title">라이선스 브랜드별 보기</h2>
+        <span class="section-sub">정식 자동차 라이선스 테크닉 모델을 브랜드별로 골라보세요</span>
+      </div>
+      <div class="brand-chips" id="brandFilterGroup">
+        <button type="button" class="chip active" data-brand="ALL">전체 브랜드</button>
+        <button type="button" class="chip" data-brand="부가티">부가티</button>
+        <button type="button" class="chip" data-brand="벤츠">벤츠</button>
+        <button type="button" class="chip" data-brand="코닉세그">코닉세그</button>
+        <button type="button" class="chip" data-brand="포르쉐">포르쉐</button>
+        <button type="button" class="chip" data-brand="페라리">페라리</button>
+        <button type="button" class="chip" data-brand="람보르기니">람보르기니</button>
+      </div>
+    </section>
+
+    <!-- 3. 상품 목록 섹션 -->
+    <section class="products-section" aria-label="테크닉카 상품 목록">
+      <div class="section-header">
+        <h2 class="section-title" id="productListHeading">전체 테크닉카 컬렉션</h2>
+        <span class="product-count" id="productCountText">총 8개 상품</span>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- script.js에서 상품 카드 렌더링 -->
+      </div>
+    </section>
+  </main>
+
+  <!-- 하단 푸터 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>테크닉나라</strong>
+        <p>레고(LEGO) · 카다(CaDA) · 라스타(RASTAR) 공식 라이선스 테크닉카 전문 쇼핑몰</p>
+      </div>
+      <div class="footer-info">
+        <p>신규 가입 시 3,000P 즉시 지급 · 회원 등급별 1% ~ 7% 포인트 적립</p>
+        <p class="copyright">&copy; 2026 테크닉나라. 대학 웹프로그래밍 프로젝트.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 모달 1: 상품 상세 보기 -->
+  <div class="modal-backdrop" id="productModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button type="button" class="modal-close" data-close="productModal" aria-label="닫기">&times;</button>
+      <div id="productDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- 모달 2: 로그인 / 회원가입 -->
+  <div class="modal-backdrop" id="authModal" hidden>
+    <div class="modal-box modal-sm" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <button type="button" class="modal-close" data-close="authModal" aria-label="닫기">&times;</button>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLoginBtn">로그인</button>
+        <button type="button" class="auth-tab" id="tabSignupBtn">회원가입 (3,000P 지급)</button>
+      </div>
+
+      <!-- 로그인 폼 -->
+      <form id="loginForm" class="auth-form">
+        <h3 id="authModalTitle">테크닉나라 로그인</h3>
+        <label class="form-group">
+          <span>이메일</span>
+          <input type="email" id="loginEmail" required placeholder="example@email.com" />
+        </label>
+        <label class="form-group">
+          <span>비밀번호</span>
+          <input type="password" id="loginPassword" required placeholder="비밀번호를 입력하세요" />
+        </label>
+        <p class="form-msg error" id="loginErrorMsg"></p>
+        <button type="submit" class="btn btn-primary btn-full">로그인하기</button>
+      </form>
+
+      <!-- 회원가입 폼 -->
+      <form id="signupForm" class="auth-form" hidden>
+        <h3>신규 회원가입</h3>
+        <p class="benefit-banner">가입 즉시 <strong>3,000P</strong> 지급! 구매 시 등급별 1%~7% 적립</p>
+        <label class="form-group">
+          <span>이름</span>
+          <input type="text" id="signupName" required placeholder="홍길동" />
+        </label>
+        <label class="form-group">
+          <span>이메일</span>
+          <input type="email" id="signupEmail" required placeholder="example@email.com" />
+        </label>
+        <label class="form-group">
+          <span>비밀번호 (6자 이상)</span>
+          <input type="password" id="signupPassword" minlength="6" required placeholder="6자 이상 입력하세요" />
+        </label>
+        <label class="form-group">
+          <span>연락처</span>
+          <input type="tel" id="signupPhone" required placeholder="010-1234-5678" />
+        </label>
+        <p class="form-msg error" id="signupErrorMsg"></p>
+        <button type="submit" class="btn btn-primary btn-full">가입하고 3,000P 받기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 모달 3: 장바구니 및 체험 결제 -->
+  <div class="modal-backdrop" id="cartModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+      <button type="button" class="modal-close" data-close="cartModal" aria-label="닫기">&times;</button>
+      <h3 id="cartModalTitle">장바구니</h3>
+      <div id="cartContentBody"></div>
+    </div>
+  </div>
+
+  <!-- 모달 4: 마이페이지 -->
+  <div class="modal-backdrop" id="mypageModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mypageModalTitle">
+      <button type="button" class="modal-close" data-close="mypageModal" aria-label="닫기">&times;</button>
+      <h3 id="mypageModalTitle">마이페이지</h3>
+      <div id="mypageContentBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
